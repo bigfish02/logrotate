@@ -28,6 +28,8 @@ RUN export CONTAINER_USER=logrotate && \
       wget && \
     rm -rf /var/cache/apk/* && rm -rf /tmp/*
 
+RUN addgroup -g 1368 -S apisix && adduser  -G apisix -S apisix -u 1368 -D -H
+
 # environment variable for this container
 ENV LOGROTATE_OLDDIR= \
     LOGROTATE_COMPRESSION= \

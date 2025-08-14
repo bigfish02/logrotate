@@ -38,6 +38,27 @@ else
   fi
 fi
 
+logrotate_go_cronintervale="@hourly"
+if [ -n "${LOGROTATE_GO_CRONINTERVAL}" ]; then
+  case "$LOGROTATE_GO_CRONINTERVAL" in
+    hourly)
+      logrotate_go_croninterval='@hourly'
+    ;;
+    daily)
+      logrotate_go_croninterval='@daily'
+    ;;
+    weekly)
+      logrotate_go_croninterval='@weekly'
+    ;;
+    monthly)
+      logrotate_go_croninterval='@monthly'
+    ;;
+    yearly)
+      logrotate_go_croninterval='@yearly'
+    ;;
+  esac
+fi
+
 logrotate_croninterval="1 0 0 * * *"
 
 if [ -n "${LOGROTATE_INTERVAL}" ]; then
@@ -73,11 +94,11 @@ logrotate_cron_timetable="/usr/sbin/logrotate ${logrotate_parameters} --state=${
 
 if [ "$1" = 'cron' ]; then
   if [ ${logrotate_autoupdate} = "true" ]; then
-    exec /usr/bin/go-cron "${logrotate_croninterval}" /bin/bash -c "/usr/bin/logrotate.d/update-logrotate.sh; ${logrotate_cron_timetable}"
+    exec /usr/bin/go-cron "${logrotate_go_croninterval}" /bin/bash -c "/usr/bin/logrotate.d/update-logrotate.sh; ${logrotate_cron_timetable}"
     exit
   fi
 
-  exec /usr/bin/go-cron "${logrotate_croninterval}" /bin/bash -c "${logrotate_cron_timetable}"
+  exec /usr/bin/go-cron "${logrotate_go_croninterval}" /bin/bash -c "${logrotate_cron_timetable}"
 fi
 
 #-----------------------

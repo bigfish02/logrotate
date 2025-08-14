@@ -84,6 +84,14 @@ function resolveMinSize() {
   fi
 }
 
+logrotate_maxsize=""
+
+function resolveMaxSize() {
+  if [ -n "${LOGROTATE_MAXSIZE}" ]; then
+    logrotate_maxsize="maxsize ${LOGROTATE_MAXSIZE}"
+  fi
+}
+
 logrotate_maxage=""
 
 function resolveMaxAge() {
@@ -114,3 +122,4 @@ resolveLogrotateSize
 resolveLogrotateAutoupdate
 resolveMinSize
 resolveMaxAge
+resolveMaxSize
